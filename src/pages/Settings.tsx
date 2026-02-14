@@ -1,97 +1,105 @@
 import { useSettingsStore, type Theme } from '@/store/useSettingsStore'
 
 const themes: { value: Theme; label: string; preview: string }[] = [
-    { value: 'light', label: 'Light', preview: '#f8f9fa' },
-    { value: 'dark', label: 'Dark', preview: '#0f0f1a' },
-    { value: 'sepia', label: 'Sepia', preview: '#f4ecd8' },
+  { value: 'light', label: 'Light', preview: '#f8f9fa' },
+  { value: 'dark', label: 'Dark', preview: '#0f0f1a' },
+  { value: 'sepia', label: 'Sepia', preview: '#f4ecd8' },
 ]
 
 export default function Settings() {
-    const {
-        theme,
-        defaultZoom,
-        pageTransition,
-        setTheme,
-        setDefaultZoom,
-        togglePageTransition,
-    } = useSettingsStore()
+  const {
+    theme,
+    defaultZoom,
+    pageTransition,
+    setTheme,
+    setDefaultZoom,
+    togglePageTransition,
+  } = useSettingsStore()
 
-    return (
-        <div className="page animate-fade-in">
-            <h1 className="settings-title">Settings</h1>
+  return (
+    <div className="page animate-fade-in">
+      <h1 className="settings-title">Settings</h1>
 
-            {/* Theme Section */}
-            <div className="settings-section">
-                <h2 className="settings-section__title">Theme</h2>
-                <div className="settings-themes">
-                    {themes.map((t) => (
-                        <button
-                            key={t.value}
-                            className={`settings-theme-btn ${theme === t.value ? 'settings-theme-btn--active' : ''}`}
-                            onClick={() => setTheme(t.value)}
-                        >
-                            <div
-                                className="settings-theme-preview"
-                                style={{ background: t.preview }}
-                            />
-                            <span className="settings-theme-label">{t.label}</span>
-                            {theme === t.value && (
-                                <svg className="settings-theme-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3">
-                                    <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                            )}
-                        </button>
-                    ))}
-                </div>
-            </div>
+      {/* Theme Section */}
+      <div className="settings-section">
+        <h2 className="settings-section__title">Theme</h2>
+        <div className="settings-themes">
+          {themes.map((t) => (
+            <button
+              key={t.value}
+              className={`settings-theme-btn ${theme === t.value ? 'settings-theme-btn--active' : ''}`}
+              onClick={() => setTheme(t.value)}
+            >
+              <div
+                className="settings-theme-preview"
+                style={{ background: t.preview }}
+              />
+              <span className="settings-theme-label">{t.label}</span>
+              {theme === t.value && (
+                <svg className="settings-theme-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
 
-            {/* Reader Settings */}
-            <div className="settings-section">
-                <h2 className="settings-section__title">Reader</h2>
+      {/* Reader Settings */}
+      <div className="settings-section">
+        <h2 className="settings-section__title">Reader</h2>
 
-                <div className="settings-item">
-                    <div className="settings-item__info">
-                        <span className="settings-item__label">Default Zoom</span>
-                        <span className="settings-item__value">{Math.round(defaultZoom * 100)}%</span>
-                    </div>
-                    <input
-                        type="range"
-                        min="50"
-                        max="200"
-                        step="25"
-                        value={defaultZoom * 100}
-                        onChange={(e) => setDefaultZoom(parseInt(e.target.value) / 100)}
-                        className="settings-slider"
-                    />
-                </div>
+        <div className="settings-item">
+          <div className="settings-item__info">
+            <span className="settings-item__label">Default Zoom</span>
+            <span className="settings-item__value">{Math.round(defaultZoom * 100)}%</span>
+          </div>
+          <input
+            type="range"
+            min="50"
+            max="200"
+            step="25"
+            value={defaultZoom * 100}
+            onChange={(e) => setDefaultZoom(parseInt(e.target.value) / 100)}
+            className="settings-slider"
+          />
+        </div>
 
-                <div className="settings-item settings-item--toggle">
-                    <div className="settings-item__info">
-                        <span className="settings-item__label">Page Transitions</span>
-                        <span className="settings-item__desc">Animate between pages</span>
-                    </div>
-                    <button
-                        className={`settings-toggle ${pageTransition ? 'settings-toggle--on' : ''}`}
-                        onClick={togglePageTransition}
-                    >
-                        <div className="settings-toggle__knob" />
-                    </button>
-                </div>
-            </div>
+        <div className="settings-item settings-item--toggle">
+          <div className="settings-item__info">
+            <span className="settings-item__label">Page Transitions</span>
+            <span className="settings-item__desc">Animate between pages</span>
+          </div>
+          <button
+            className={`settings-toggle ${pageTransition ? 'settings-toggle--on' : ''}`}
+            onClick={togglePageTransition}
+          >
+            <div className="settings-toggle__knob" />
+          </button>
+        </div>
+      </div>
 
-            {/* About */}
-            <div className="settings-section">
-                <h2 className="settings-section__title">About</h2>
-                <div className="settings-about card">
-                    <div className="settings-about__name">📚 EBV Reader</div>
-                    <div className="settings-about__version">Version 1.0.0</div>
-                    <p className="settings-about__desc">
-                        Offline PWA eBook Reader. Your books stay on your device — no cloud, no tracking.
-                    </p>
-                </div>
-            </div>
+      {/* About */}
+      <div className="settings-section">
+        <h2 className="settings-section__title">About</h2>
+        <div className="settings-about card">
+          <div className="settings-about__name">📚 EBV Reader</div>
+          <div className="settings-about__version">Version 1.0.0</div>
+          <p className="settings-about__desc">
+            Offline PWA eBook Reader. Your books stay on your device — no cloud, no tracking.
+          </p>
+          <div className="settings-about__divider" />
+          <div className="settings-about__author">
+            <span>Created by</span>
+            <strong>Reymondo Saputra S</strong>
+            <a href="https://github.com/ReySa18" target="_blank" rel="noopener noreferrer" className="settings-about__link">
+              @ReySa18
+            </a>
+          </div>
+        </div>
+      </div>
 
-            <style>{`
+      <style>{`
         .settings-title {
           font-size: 1.5rem;
           font-weight: 700;
@@ -270,7 +278,34 @@ export default function Settings() {
           color: var(--text-secondary);
           line-height: 1.6;
         }
+        .settings-about__divider {
+          height: 1px;
+          background: var(--border);
+          margin: 16px 0;
+        }
+        .settings-about__author {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2px;
+          font-size: 0.8125rem;
+          color: var(--text-muted);
+        }
+        .settings-about__author strong {
+          font-size: 0.9375rem;
+          color: var(--text-primary);
+        }
+        .settings-about__link {
+          color: var(--accent);
+          text-decoration: none;
+          font-weight: 500;
+          transition: opacity 0.2s ease;
+        }
+        .settings-about__link:hover {
+          opacity: 0.8;
+          text-decoration: underline;
+        }
       `}</style>
-        </div>
-    )
+    </div>
+  )
 }
